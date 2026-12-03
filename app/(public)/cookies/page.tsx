@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Política de Cookies | TikkunKaruna",
   description:
-    "Política de cookies de TikkunKaruna. Solo usamos cookies para determinar tu país (España u otro) y aplicar el IVA correcto en tu factura.",
+    "Política de cookies de TikkunKaruna. Usamos cookies técnicas para determinar tu país (España u otro) y de analítica (Google Analytics) solo si las aceptas.",
 };
 
 export default function CookiesPage() {
@@ -38,7 +38,7 @@ export default function CookiesPage() {
 
               <div>
                 <h2 className="font-heading text-2xl text-purple-950 mb-3">2. ¿Qué cookies usamos y para qué?</h2>
-                <p className="mb-3">En TikkunKaruna utilizamos una única cookie con una finalidad muy concreta:</p>
+                <p className="mb-3">En TikkunKaruna utilizamos las siguientes cookies:</p>
 
                 <div className="p-4 bg-purple-50 rounded-lg border border-purple-200 mb-3">
                   <h3 className="font-heading text-lg text-purple-950 mb-1">Cookie de país (tikkun_country)</h3>
@@ -48,19 +48,27 @@ export default function CookiesPage() {
                   <p className="text-purple-500 text-xs mt-2">Duración: 365 días | Tipo: técnica/funcional</p>
                 </div>
 
-                <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                <div className="p-4 bg-purple-50 rounded-lg border border-purple-200 mb-3">
                   <h3 className="font-heading text-lg text-purple-950 mb-1">Cookie de consentimiento (tikkun_cookie_consent)</h3>
                   <p className="text-purple-700">
                     Almacena si has aceptado o rechazado las cookies para no volver a mostrarte el banner en tus próximas visitas.
                   </p>
                   <p className="text-purple-500 text-xs mt-2">Duración: 365 días | Tipo: técnica</p>
                 </div>
+
+                <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                  <h3 className="font-heading text-lg text-purple-950 mb-1">Cookies de analítica (Google Analytics)</h3>
+                  <p className="text-purple-700">
+                    Solo se instalan si aceptas las cookies. Nos permiten saber cuántas personas visitan la web, qué páginas ven y cómo llegan hasta ella, de forma agregada y anónima. Si rechazas, no se carga ninguna cookie de analítica.
+                  </p>
+                  <p className="text-purple-500 text-xs mt-2">Duración: hasta 2 años | Tipo: analítica | Proveedor: Google Ireland Limited</p>
+                </div>
               </div>
 
               <div>
                 <h2 className="font-heading text-2xl text-purple-950 mb-3">3. ¿Compartimos tus datos con terceros?</h2>
                 <p>
-                  No. No compartimos, vendemos ni cedemos a terceros la información obtenida a través de cookies. El único dato que almacenamos (tu país) se usa exclusivamente para la facturación interna.
+                  No vendemos ni cedemos datos a terceros con fines publicitarios. Si aceptas las cookies de analítica, los datos de uso se envían a Google Ireland Limited como proveedor de Google Analytics, con las garantías del RGPD. El resto de datos que almacenamos (tu país) se usa exclusivamente para la facturación interna.
                 </p>
                 <p className="mt-2">
                   Para determinar tu país utilizamos el servicio <strong>ipapi.co</strong>, que no almacena ni registra tu dirección IP. Es una consulta anónima y puntual.

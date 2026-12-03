@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-
-const CONSENT_COOKIE = 'tikkun_cookie_consent'
+import { CONSENT_COOKIE, CONSENT_EVENT } from '@/components/Analytics'
 const COUNTRY_COOKIE = 'tikkun_country'
 
 function getCookie(name: string): string | null {
@@ -29,6 +28,7 @@ export default function CookieConsentBanner() {
   async function handleAccept() {
     setLoading(true)
     setCookie(CONSENT_COOKIE, 'accepted', 365)
+    window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: 'accepted' }))
     try {
       const res = await fetch('https://ipapi.co/json/')
       const data = await res.json()
@@ -44,6 +44,7 @@ export default function CookieConsentBanner() {
   function handleReject() {
     setCookie(CONSENT_COOKIE, 'rejected', 365)
     setVisible(false)
+    window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: 'rejected' }))
   }
 
   if (!visible) return null

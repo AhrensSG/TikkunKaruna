@@ -10,6 +10,7 @@
     "migrate": "node scripts/migrate.js"
   },
   "dependencies": {
+    "@next/third-parties": "^16.5.0",
     "@sendgrid/mail": "^8.1.6",
     "bcryptjs": "^3.0.3",
     "dotenv": "^17.4.2",
