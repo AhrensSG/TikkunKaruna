@@ -1,11 +1,12 @@
 "use client"
 
-import { Suspense, useEffect, useState } from "react"
+import { Suspense, useEffect, useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
 import { CheckCircle, Calendar, Clock, ArrowRight, Loader2 } from "lucide-react"
 import { formatDate, formatTime, formatDuration } from "@/lib/format"
+import { sendGAEvent } from "@next/third-parties/google"
 
 interface BookingData {
   booking_id: string
@@ -28,6 +29,7 @@ function PaymentSuccessContent() {
   const [booking, setBooking] = useState<BookingData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
+  const conversionSent = useRef(false)
 
   useEffect(() => {
     if (!sessionId) return
@@ -63,9 +65,18 @@ function PaymentSuccessContent() {
       }
     }
     attempt(3)
-
-    return () => { cancelled = true }
   }, [sessionId, bookingId])
+
+  useEffect(() => {
+    if (!booking || booking.status === "pending" || conversionSent.current) return
+    conversionSent.current = true
+    sendGAEvent("event", "conversion", {
+      send_to: process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL,
+      value: booking.price_cents / 100,
+      currency: "EUR",
+      transaction_id: booking.booking_id,
+    })
+  }, [booking])
 
 
 

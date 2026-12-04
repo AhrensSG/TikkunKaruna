@@ -1,6 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
+import Script from 'next/script'
 import { GoogleAnalytics } from '@next/third-parties/google'
 
 export const CONSENT_COOKIE = 'tikkun_cookie_consent'
@@ -20,16 +21,28 @@ function subscribe(onStoreChange: () => void) {
 const getServerSnapshot = () => ''
 
 /**
- * Loads GA4 only after the visitor accepts cookies.
+ * Loads GA4/Ads only after the visitor accepts cookies.
  * The consent banner dispatches CONSENT_EVENT, so the tag appears
  * without a page reload and never loads while consent is pending or
  * rejected.
  */
 export default function Analytics() {
   const gaId = process.env.NEXT_PUBLIC_GA_ID
+  const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID
   const consent = useSyncExternalStore(subscribe, readConsentCookie, getServerSnapshot)
 
-  if (!gaId || consent !== 'accepted') return null
+  if (consent !== 'accepted') return null
 
-  return <GoogleAnalytics gaId={gaId} />
+  return (
+    <>
+      {gaId && <GoogleAnalytics gaId={gaId} />}
+      {adsId && (
+        <Script id="google-ads-config" strategy="afterInteractive">{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){window.dataLayer.push(arguments);}
+          gtag('config', '${adsId}');
+        `}</Script>
+      )}
+    </>
+  )
 }
