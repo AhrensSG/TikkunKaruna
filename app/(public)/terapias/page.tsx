@@ -11,7 +11,8 @@ import { formatDuration } from "@/lib/format";
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Terapias | TikkunKaruna",
+  title: "Terapias",
+  alternates: { canonical: "/terapias" },
   description:
     "Explora todas las terapias holísticas disponibles. Reserva tu sesión online de forma rápida y segura.",
 };

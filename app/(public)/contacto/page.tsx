@@ -20,7 +20,8 @@ function IconFacebook({ size = 20 }: { size?: number }) {
 }
 
 export const metadata: Metadata = {
-  title: "Contacto | TikkunKaruna",
+  title: "Contacto",
+  alternates: { canonical: "/contacto" },
   description:
     "Contacta con TikkunKaruna. Estamos aquí para resolver todas tus dudas antes de reservar tu sesión.",
 };

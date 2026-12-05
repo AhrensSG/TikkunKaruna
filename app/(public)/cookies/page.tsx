@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Política de Cookies | TikkunKaruna",
+  title: "Política de Cookies",
+  alternates: { canonical: "/cookies" },
   description:
     "Política de cookies de TikkunKaruna. Usamos cookies técnicas para determinar tu país (España u otro) y de analítica (Google Analytics) solo si las aceptas.",
 };

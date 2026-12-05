@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Política de Privacidad | TikkunKaruna",
+  title: "Política de Privacidad",
+  alternates: { canonical: "/privacidad" },
   description:
     "Protección de datos personales en TikkunKaruna. Conoce qué datos recogemos, con qué finalidad, tus derechos RGPD y cómo ejercerlos.",
 };

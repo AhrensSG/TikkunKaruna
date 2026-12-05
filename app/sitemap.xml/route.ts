@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
-
-const BASE_URL = 'https://tikkunkaruna.vercel.app'
+import { SITE_URL } from '@/lib/site'
 
 const routes = [
   { path: '/', priority: '1.0', freq: 'daily' },
@@ -17,7 +16,7 @@ export async function GET() {
   const urls = routes
     .map(
       (r) => `  <url>
-    <loc>${BASE_URL}${r.path}</loc>
+    <loc>${SITE_URL}${r.path}</loc>
     <changefreq>${r.freq}</changefreq>
     <priority>${r.priority}</priority>
   </url>`

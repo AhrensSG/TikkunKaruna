@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Aviso Legal | TikkunKaruna",
+  title: "Aviso Legal",
+  alternates: { canonical: "/aviso-legal" },
   description:
     "Información legal de TikkunKaruna. Identificación del titular, propiedad intelectual, exención de responsabilidad y legislación aplicable.",
 };

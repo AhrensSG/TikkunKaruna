@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { SITE_URL } from '@/lib/site'
 
 export async function GET() {
   const text = `User-agent: *
@@ -12,7 +13,7 @@ Disallow: /register
 Disallow: /forgot-password
 Disallow: /reset-password
 
-Sitemap: https://tikkunkaruna.vercel.app/sitemap.xml
+Sitemap: ${SITE_URL}/sitemap.xml
 `
 
   return new NextResponse(text, {

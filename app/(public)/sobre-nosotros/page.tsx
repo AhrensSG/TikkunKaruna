@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Heart, Star, Leaf, ArrowRight, BookOpen, Award } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Sobre Inma | TikkunKaruna",
+  title: "Sobre Inma",
+  alternates: { canonical: "/sobre-nosotros" },
   description:
     "Conoce a Inma, terapeuta holística detrás de TikkunKaruna. Su historia, formación y filosofía de trabajo.",
 };

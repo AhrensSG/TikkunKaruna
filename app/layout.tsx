@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import Providers from "@/components/Providers";
 import CookieConsentBanner from "@/components/CookieConsentBanner";
 import Analytics from "@/components/Analytics";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -18,9 +19,8 @@ const inter = Inter({
   display: "swap",
 });
 
-const BASE_URL = "https://tikkunkaruna.vercel.app"
-
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "TikkunKaruna | Terapias Holísticas · Reiki · Péndulo — Reserva Online",
     template: "%s | TikkunKaruna",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: "TikkunKaruna | Terapias Holísticas",
     description:
       "Reserva tu sesión online. Reiki, Péndulo, Armonización de Chakras y más.",
-    url: BASE_URL,
+    url: SITE_URL,
     siteName: "TikkunKaruna",
     images: [
       {
@@ -61,9 +61,6 @@ export const metadata: Metadata = {
       "Reserva tu sesión online. Reiki, Péndulo y más.",
     images: ["/og-image.jpg"],
   },
-  alternates: {
-    canonical: BASE_URL,
-  },
   icons: {
     icon: "/favicon.png",
     apple: "/apple-icon.png",
@@ -76,7 +73,7 @@ export const metadata: Metadata = {
           "@type": "LocalBusiness",
           name: "TikkunKaruna",
           description: "Terapias holísticas personalizadas — Reiki, Péndulo Hebreo, Armonización de Chakras",
-          url: BASE_URL,
+          url: SITE_URL,
           email: "hola@tikkunkaruna.com",
           telephone: "+34 620 89 75 29",
           priceRange: "€€",
@@ -94,10 +91,10 @@ export const metadata: Metadata = {
         {
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Inicio", item: BASE_URL },
-            { "@type": "ListItem", position: 2, name: "Terapias", item: `${BASE_URL}/terapias` },
-            { "@type": "ListItem", position: 3, name: "Sobre Inma", item: `${BASE_URL}/sobre-nosotros` },
-            { "@type": "ListItem", position: 4, name: "Contacto", item: `${BASE_URL}/contacto` },
+            { "@type": "ListItem", position: 1, name: "Inicio", item: SITE_URL },
+            { "@type": "ListItem", position: 2, name: "Terapias", item: `${SITE_URL}/terapias` },
+            { "@type": "ListItem", position: 3, name: "Sobre Inma", item: `${SITE_URL}/sobre-nosotros` },
+            { "@type": "ListItem", position: 4, name: "Contacto", item: `${SITE_URL}/contacto` },
           ],
         },
       ],
