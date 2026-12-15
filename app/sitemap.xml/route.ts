@@ -4,6 +4,7 @@ import { SITE_URL } from '@/lib/site'
 const routes = [
   { path: '/', priority: '1.0', freq: 'daily' },
   { path: '/terapias', priority: '0.9', freq: 'weekly' },
+  { path: '/terapias/alas-de-mariposa', priority: '0.9', freq: 'weekly' },
   { path: '/sobre-nosotros', priority: '0.8', freq: 'weekly' },
   { path: '/contacto', priority: '0.7', freq: 'monthly' },
   { path: '/aviso-legal', priority: '0.3', freq: 'monthly' },
