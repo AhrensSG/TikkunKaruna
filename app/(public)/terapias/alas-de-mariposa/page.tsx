@@ -287,10 +287,10 @@ export default function AlasDeMariposaPage() {
                 Bioreprogramación energética
               </h3>
               <p className="text-purple-700 leading-relaxed font-body mb-5">
-                Es un método propio que desarrollo desde hace más de{" "}
-                <strong className="text-purple-900">12 años</strong>. Con el testaje detecto qué hay
-                en cada uno de tus cuerpos energéticos y lo libero con la ayuda de la energía
-                angelical.
+                Es un método propio que creé para ayudar a las personas, reuniendo todo lo que
+                aprendí en más de <strong className="text-purple-900">12 años</strong> de
+                experiencia. Con el testaje detecto qué hay en cada uno de tus cuerpos energéticos y
+                lo libero con la ayuda de la energía angelical.
               </p>
               <p className="text-purple-700 leading-relaxed font-body mb-8">
                 Durante el proceso desbloqueo tus chakras, fortalezco tu aura y libero karma, para
@@ -409,8 +409,8 @@ export default function AlasDeMariposaPage() {
               <div className="gold-divider mb-8" style={{ margin: "0 0 2rem" }} />
               <p className="text-purple-700 text-lg leading-relaxed font-body mb-5">
                 Soy Inma, terapeuta holística y creadora de TikkunKaruna. Alas de Mariposa es un
-                método propio que desarrollo desde hace más de 12 años, nacido de la experiencia, el
-                estudio y una forma muy sensible de escuchar la energía.
+                método propio que creé reuniendo todo lo que aprendí en estos 12 años de experiencia,
+                con el propósito de ayudar a las personas en su proceso de transformación.
               </p>
               <p className="text-purple-700 text-lg leading-relaxed font-body mb-8">
                 Mi trabajo es acompañarte con respeto y cercanía, sin juicios, para que puedas soltar
